@@ -26,3 +26,29 @@ openssl cms -cmsout -print   -in hello.cms   -inform PEM
 ```bash
 openssl cms -in hello.cms   -inform PEM   -noout   -certsout certs.pem
 ```
+
+# 6. Encrypt data with CMS
+
+6.1 Requirements
+- The recipient's certificate must be available; CMS uses its public key to encrypt the data.
+- The recipient needs the matching private key to decrypt it.
+
+6.2 Encrypt the document
+```bash
+openssl cms -encrypt   -in hello.txt   -out hello-encrypted.cms   -outform PEM   -aes-256-cbc   recipient-cert.pem
+```
+
+6.3 Decrypt the document
+```bash
+openssl cms -decrypt   -in hello-encrypted.cms   -inform PEM   -recip recipient-cert.pem   -inkey recipient-key.pem   -out hello-decrypted.txt
+```
+
+6.4 Check the decrypted content
+```bash
+cmp hello.txt hello-decrypted.txt
+```
+
+6.5 Inspect the encrypted CMS structure without decrypting
+```bash
+openssl cms -cmsout -print   -in hello-encrypted.cms   -inform PEM
+```
